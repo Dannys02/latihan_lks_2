@@ -1,0 +1,14 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Rental extends Model
+{
+    protected $fillable = ['customer_name', 'rental_date', 'returned_date', 'total_price', 'status'];
+
+    public function rentalDetails() {
+        return $this->hasMany(RentalDetail::class);
+    }
+}
