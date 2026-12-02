@@ -17,7 +17,7 @@
             <h2>Tambah produk</h2>
             <p>Masukan informasi produk rental baru</p>
 
-            <form action="{{ isset($product) ? route('products.update', $product->id) : route('products.store') }}"
+            <form class="form-control" action="{{ isset($product) ? route('products.update', $product->id) : route('products.store') }}"
                 method="POST" enctype="multipart/form-data">
                 @csrf
                 @isset($product)

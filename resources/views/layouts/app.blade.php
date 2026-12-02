@@ -22,7 +22,7 @@
         }
 
         .nav-link:hover {
-            background: rgb(2, 69, 146)
+            background: rgb(2, 69, 146);
         }
     </style>
 </head>
@@ -32,9 +32,9 @@
         <h2 style="font-size: 24px; font-weight: bold;">Rental Dannys</h2>
         <hr />
         <nav class="d-flex flex-column gap-2">
-            <a href="{{ route('products.index') }}"
+            <a style="{{ request()->routeIs('products.*') ? 'background: rgb(2, 69, 146)' : '' }}" href="{{ route('products.index') }}"
                 class="nav-link text-white d-block p-2 text-decoration-none">Produk</a>
-            <a href="{{ route('rentals.index') }}"
+            <a style="{{ request()->routeIs('rentals.*') ? 'background: rgb(2, 69, 146)' : '' }}" href="{{ route('rentals.index') }}"
                 class="nav-link text-white d-block p-2 text-decoration-none">Rental</a>
             <a href="#" class="nav-link text-white d-block p-2 text-decoration-none">Pengaturan</a>
             <form action="{{ route('logout') }}" method="POST">
