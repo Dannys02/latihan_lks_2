@@ -29,6 +29,7 @@ Route::middleware('auth')->group(function () {
     Route::patch('/rentals/{rental}/return', [RentalController::class, 'returnRental'])->name('rentals.return');
     Route::post('/rentals/{rental}/details', [RentalDetailController::class, 'store'])->name('rental.details.store');
     Route::get('/report', [RentalController::class, 'report'])->name('rentals.report');
+    Route::get('/rentals/{rental}/receipt', [RentalController::class, 'receipt'])->name('rentals.receipt');
 
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });

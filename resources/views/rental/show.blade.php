@@ -7,6 +7,9 @@
         <p>Tanggal dikembalikan: {{ $rental->return_date }}</p>
         <p>Total harga: {{ $rental->total_price }}</p>
         <p>Status: {{ $rental->status }}</p>
+        <a href={{ route('rentals.receipt', $rental->id) }}>
+            cetak struk
+        </a>
 
         @if ($rental->status !== 'dikembalikan')
             <form action={{ route('rentals.return', $rental->id) }} method="POST">

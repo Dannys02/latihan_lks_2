@@ -2,6 +2,7 @@
 
 @section('content')
     <h2>Laporan Penyewaan</h2>
+    <h3>Total pendapatan: {{ $totalPendapatan }}</h3>
 
     <form action="{{ route('rentals.report') }}" method="GET">
         <select name="status">

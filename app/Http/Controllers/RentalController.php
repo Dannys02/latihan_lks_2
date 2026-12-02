@@ -89,6 +89,7 @@ class RentalController extends Controller
 
     public function report(Request $request)
     {
+        
         $query = Rental::query();
         if ($request->status) {
             $query->where('status', $request->status);
@@ -101,12 +102,20 @@ class RentalController extends Controller
         if ($request->end_date) {
             $query->where('rental_date', '<=', $request->end_date);
         }
+        
+        $totalPendapatan = (clone $query)->where('status', 'dikembalikan')
+        ->sum('total_price');
 
         $rentals = $query->latest()->get();
 
-        return view('rental.report', compact('rentals'));
+        return view('rental.report', compact('rentals', 'totalPendapatan'));
     }
 
+    public function receipt(Rental $rental) {
+        $rental->load('rentalDetails.product');
+
+        return view('rental.receipt', compact('rental'));
+    }
 
     public function destroy(Rental $rental)
     {
