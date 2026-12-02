@@ -20,7 +20,7 @@
                 <input class="form-control" type="text" name="customer_name"
                     value="{{ old('customer_name', $rental->customer_name ?? '') }}" placeholder="nama customer" />
                 @error('customer_name')
-                    <span>{{ $message }}</span>
+                    <span class="text-danger">{{ $message }}</span>
                 @enderror
             </div>
 
@@ -29,7 +29,7 @@
                 <input class="form-control" type="date" name="rental_date"
                     value="{{ old('rental_date', isset($rental) ? \Carbon\Carbon::parse($rental->rental_date)->format('Y-m-d') : '') }}" />
                 @error('rental_date')
-                    <span>{{ $message }}</span>
+                    <span class="text-danger">{{ $message }}</span>
                 @enderror
             </div>
 
@@ -38,7 +38,7 @@
                 <input class="form-control" type="date" name="return_date"
                     value="{{ old('return_date', isset($rental) ? \Carbon\Carbon::parse($rental->return_date)->format('Y-m-d') : '') }}" />
                 @error('return_date')
-                    <span>{{ $message }}</span>
+                    <span class="text-danger">{{ $message }}</span>
                 @enderror
             </div>
 

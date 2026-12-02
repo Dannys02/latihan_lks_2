@@ -31,5 +31,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/report', [RentalController::class, 'report'])->name('rentals.report');
     Route::get('/rentals/{rental}/receipt', [RentalController::class, 'receipt'])->name('rentals.receipt');
 
+    Route::get('/profile', [AuthController::class, 'profile'])->name('profile');
+    Route::put('/profile/email', [AuthController::class, 'updateEmail'])->name('profile.email');
+    Route::put('/profile/password', [AuthController::class, 'updatePassword'])->name('profile.password');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
