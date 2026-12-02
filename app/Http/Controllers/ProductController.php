@@ -10,7 +10,7 @@ class ProductController extends Controller
 {
     public function index()
     {
-        $products = Product::all();
+        $products = Product::latest()->get();
         return view('product.index', compact('products'));
     }
 
@@ -35,7 +35,7 @@ class ProductController extends Controller
 
     public function edit(Product $product)
     {
-        $products = Product::all();
+        $products = Product::latest()->get();;
         return view('product.index', compact('products', 'product'));
     }
 
@@ -59,7 +59,7 @@ class ProductController extends Controller
 
         $product->update($validated);
 
-        return redirect()->back()->with('success', 'Berhasil mengubah produk');
+        return redirect()->route('products.index')->with('success', 'Berhasil mengubah produk');
     }
 
     public function destroy(Product $product)

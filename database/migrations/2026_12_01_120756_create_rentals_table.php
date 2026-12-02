@@ -13,9 +13,10 @@ return new class extends Migration
     {
         Schema::create('rentals', function (Blueprint $table) {
             $table->id();
-            $table->string('customer_name');
+            $table->string('customer_name', 255);
             $table->dateTime('rental_date');
             $table->dateTime('return_date');
+            $table->date('actual_return_date')->nullable();
             $table->decimal('total_price', 12, 2)->default(0);
             $table->string('status');
             $table->timestamps();

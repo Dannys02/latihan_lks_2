@@ -15,7 +15,7 @@
         @error('password')
             <span>{{ $message }}</span>
         @enderror
-        <input type="password_confirmation" name="password_confirmation" placeholder="Konfirmasi password">
+        <input type="password" name="password_confirmation" placeholder="Konfirmasi password">
         @error('password_confirmation')
             <span>{{ $message }}</span>
         @enderror

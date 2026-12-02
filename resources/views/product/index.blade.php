@@ -77,7 +77,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td cols="5">data kosong.</td>
+                        <td colspan="5">data produk kosong.</td>
                     </tr>
                 @endforelse
             </tbody>

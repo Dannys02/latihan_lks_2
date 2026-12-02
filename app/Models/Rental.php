@@ -6,9 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Rental extends Model
 {
-    protected $fillable = ['customer_name', 'rental_date', 'returned_date', 'total_price', 'status'];
+    protected $fillable = ['customer_name', 'rental_date', 'return_date', 'actual_return_date', 'total_price', 'status'];
 
-    public function rentalDetails() {
+    public function rentalDetails()
+    {
         return $this->hasMany(RentalDetail::class);
     }
 }
