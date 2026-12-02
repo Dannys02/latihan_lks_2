@@ -4,16 +4,20 @@
     <h2>Laporan Penyewaan</h2>
 
     <form action="{{ route('rentals.report') }}" method="GET">
-        @csrf
         <select name="status">
-            <option value="">Semua status</option>
-            <option value="pending">Pending</option>
-            <option value="disewa">Disewa</option>
-            <option value="dikembalikan">Dikembalikan</option>
+            <option value="" @selected(request('status') == '')>Semua status</option>
+            <option value="pending" @selected(request('status') == 'pending')>Pending</option>
+            <option value="disewa" @selected(request('status') == 'disewa')>Disewa</option>
+            <option value="dikembalikan" @selected(request('status') == 'dikembalikan')>Dikembalikan</option>
         </select>
 
-        <button type="submit">Filter status</button>
+        <input type="date" name="start_date" value="{{ request('start_date') }}" />
+        <input type="date" name="end_date" value="{{ request('end_date') }}" />
+
+        <button type="submit">Filter data</button>
     </form>
+
+
 
     <table border="1">
         <thead>

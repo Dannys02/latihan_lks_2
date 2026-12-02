@@ -94,6 +94,14 @@ class RentalController extends Controller
             $query->where('status', $request->status);
         }
 
+        if ($request->start_date) {
+            $query->where('rental_date', '>=', $request->start_date);
+        }
+
+        if ($request->end_date) {
+            $query->where('rental_date', '<=', $request->end_date);
+        }
+
         $rentals = $query->latest()->get();
 
         return view('rental.report', compact('rentals'));
