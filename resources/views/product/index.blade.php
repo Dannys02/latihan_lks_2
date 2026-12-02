@@ -1,85 +1,110 @@
 @extends('layouts.app')
+<style>
+    .img-product {
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
 
+    .img-product:hover {
+        transform: scale(1.1);
+    }
+</style>
 @section('content')
-    <div>
-        <h2>buat produk</h2>
-        <form action="{{ isset($product) ? route('products.update', $product->id) : route('products.store') }}" method="POST"
-            enctype="multipart/form-data">
-            @csrf
-            @isset($product)
-                @method('PUT')
-            @endisset
-            <input type="file" name="image" value="{{ old('image', $product->image ?? '') }}" />
-            @error('image')
-                <span>{{ $message }}</span>
-            @enderror
-            <input type="text" name="name" value="{{ old('name', $product->name ?? '') }}" placeholder="nama produk" />
-            @error('name')
-                <span>{{ $message }}</span>
-            @enderror
-            <input type="number" name="price" value="{{ old('price', $product->price ?? '') }}"
-                placeholder="Harga min: 0" />
-            @error('price')
-                <span>{{ $message }}</span>
-            @enderror
-            <input type="number" name="stock" value="{{ old('stock', $product->stock ?? '') }}"
-                placeholder=" Stok min: 0" />
-            @error('stock')
-                <span>{{ $message }}</span>
-            @enderror
-            <textarea name="description" placeholder="Deskripsi produk">{{ old('description', $product->description ?? '') }}</textarea>
-            @error('description')
-                <span>{{ $message }}</span>
-            @enderror
+    <div class="d-flex flex-column gap-4">
+        <div>
+            <h2>Tambah produk</h2>
+            <p>Masukan informasi produk rental baru</p>
 
-            @if(isset($product))
-            <button type="submit">Edit</button>
-            @else
-            <button type="submit">Tambah</button>
-            @endif
-        </form>
-    </div>
+            <form action="{{ isset($product) ? route('products.update', $product->id) : route('products.store') }}"
+                method="POST" enctype="multipart/form-data">
+                @csrf
+                @isset($product)
+                    @method('PUT')
+                @endisset
 
-    <div>
-        <table border="1">
-            <thead>
-                <tr>
-                    <th>No</th>
-                    <th>Gambar</th>
-                    <th>nama</th>
-                    <th>harga</th>
-                    <th>stok</th>
-                    <th>deskripsi</th>
-                    <th>Aksi</th>
-                </tr>
-            </thead>
-            <tbody>
+                <div class="container">
+                    <div class="row">
+                        <div class="mb-3 col">
+                            <label class="form-label" for="name">Pilih gambar</label>
+                            <input class="form-control" type="file" name="image"
+                                value="{{ old('image', $product->image ?? '') }}" />
+                            @error('image')
+                                <span class="text-danger">{{ $message }}</span>
+                            @enderror
+                        </div>
+
+                        <div class="mb-3 col">
+                            <label class="form-label" for="name">Nama Produk</label>
+                            <input type="text" class="form-control" name="name"
+                                value="{{ old('name', $product->name ?? '') }}" placeholder="nama produk" />
+                            @error('name')
+                                <span class="text-danger">{{ $message }}</span>
+                            @enderror
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="mb-3 col">
+                            <label class="form-label" for="name">Harga</label>
+                            <input type="number" class="form-control" name="price"
+                                value="{{ old('price', $product->price ?? '') }}" placeholder="Harga min: 0" />
+                            @error('price')
+                                <span class="text-danger">{{ $message }}</span>
+                            @enderror
+                        </div>
+
+                        <div class="mb-3 col">
+                            <label class="form-label" for="stock">Stok</label>
+                            <input type="number" class="form-control" name="stock"
+                                value="{{ old('stock', $product->stock ?? '') }}" placeholder=" Stok min: 0" />
+                            @error('stock')
+                                <span class="text-danger">{{ $message }}</span>
+                            @enderror
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="stock">Deskripsi</label>
+                        <textarea name="description" class="form-control" placeholder="Deskripsi produk">{{ old('description', $product->description ?? '') }}</textarea>
+                        @error('description')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    <div class="mt-3">
+                        @if (isset($product))
+                            <button class="btn btn-primary" type="submit">Edit</button>
+                        @else
+                            <button class="btn btn-primary" type="submit">Tambah</button>
+                        @endif
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div>
+            <h2>Katalog produk</h2>
+            <div class="row row-cols-1 row-cols-md-3 gap-4 g-3">
                 @forelse ($products as $p)
-                    <tr>
-                        <td>{{ $loop->iteration }}</td>
-                        <td>
-                            <img src="{{ asset('storage/' . $p->image) }}" alt="Gambar" width="100" />
-                        </td>
-                        <td>{{ $p->name }}</td>
-                        <td>{{ $p->price }}</td>
-                        <td>{{ $p->stock }}</td>
-                        <td>{{ $p->description }}</td>
-                        <td class="flex gap-2">
-                            <a href="{{ route('products.edit', $p->id) }}">Edit</a>
-                            <form action="{{ route('products.destroy', $p->id) }}" method="POST">
-                                @csrf
-                                @method('DELETE')
+                    <div style="width: fit-content">
+                        <div style="overflow: hidden; width: 200px; border-radius: 10px 10px 0 0; height: 200px; border: 1px solid rgb(180, 180, 247); border-radius: 25px"
+                            class="">
+                            <img src="{{ asset('storage/' . $p->image) }}" class="img-product" />
+                        </div>
 
-                                <button type="submit">Hapus</button>
-                            </form>
-                        </td>
-                    </tr>
+                        <div class="pt-4">
+                            <h2 style="font-weight: bold; font-size:24px;">{{ $p->name }}</h2>
+                            <p style="font-size:14px;">Rp {{ number_format($p->price, 0, ',', '.') }} / hari</p>
+
+                            <span class="py-0.5 px-2 text-white font-bold"
+                                style="background:rgb(10, 153, 255); border-radius: 50px">Stok {{ $p->stock }}</span>
+                        </div>
+                    </div>
                 @empty
-                    <tr>
-                        <td colspan="7">data produk kosong.</td>
-                    </tr>
                 @endforelse
-            </tbody>
-        </table>
+            </div>
+        </div>
     </div>
 @endsection

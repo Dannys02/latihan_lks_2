@@ -21,7 +21,7 @@
             <tr>
                 <td>{{ $details->product?->name }}</td>
                 <td>{{ $details->quantity }}</td>
-                <td>Rp{{ number_format($details->subtotal, 0, ',', '.') }}</td>
+                <td>Rp {{ number_format($details->subtotal, 0, ',', '.') }}</td>
             </tr>
         @endforeach
     </table>
