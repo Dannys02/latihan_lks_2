@@ -10,10 +10,9 @@
 
 <body>
     <header>
-        <nav class="">
+        <nav class="flex">
             <a href="{{ route('products.index') }}">Produk</a>
             <a href="{{ route('rentals.index') }}">Rental</a>
-            <a href="">Detail Rental</a>
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
                 <button type="submit">Logout</button>

@@ -5,7 +5,6 @@
         <h2>buat produk</h2>
         <form action="{{ isset($product) ? route('products.update', $product->id) : route('products.store') }}" method="POST"
             enctype="multipart/form-data">
-            @method('POST')
             @csrf
             @isset($product)
                 @method('PUT')
@@ -77,7 +76,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5">data produk kosong.</td>
+                        <td colspan="7">data produk kosong.</td>
                     </tr>
                 @endforelse
             </tbody>

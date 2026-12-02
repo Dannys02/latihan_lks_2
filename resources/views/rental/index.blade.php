@@ -3,6 +3,7 @@
 @section('content')
     <div>
         <h2>buat rental</h2>
+        <a href="{{ route('rentals.report') }}">Bikin laporan</a>
         <form action="{{ isset($rental) ? route('rentals.update', $rental->id) : route('rentals.store') }}" method="POST">
             @csrf
             @isset($rental)
@@ -57,6 +58,7 @@
                         <td>{{ $r->total_price }}</td>
                         <td>{{ $r->status }}</td>
                         <td class="flex gap-2">
+                            <a href="{{ route('rentals.show', $r->id) }}">Detail</a>
                             <a href="{{ route('rentals.edit', $r->id) }}">Edit</a>
                             <form action="{{ route('rentals.destroy', $r->id) }}" method="POST">
                                 @csrf
@@ -68,7 +70,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5">data sewa kosong.</td>
+                        <td colspan="7">data sewa kosong.</td>
                     </tr>
                 @endforelse
             </tbody>

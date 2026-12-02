@@ -12,4 +12,11 @@ class Rental extends Model
     {
         return $this->hasMany(RentalDetail::class);
     }
+
+    protected function casts(): array {
+        return [
+            'rental_date' => 'date',
+            'return_date' => 'date',
+        ];
+    }
 }

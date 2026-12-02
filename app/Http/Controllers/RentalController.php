@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Rental;
+use App\Models\Product;
+use App\Models\RentalDetail;
+use Illuminate\Support\Facades\DB;
 
 class RentalController extends Controller
 {
@@ -33,10 +36,17 @@ class RentalController extends Controller
         return redirect()->back()->with('success', 'Berhasil menambahkan rental');
     }
 
+    public function show(Rental $rental)
+    {
+        $products = Product::latest()->get();;
+        return view('rental.show', compact('rental', 'products'));
+    }
+
     public function edit(Rental $rental)
     {
         $rentals = Rental::latest()->get();;
-        return view('rental.index', compact('rentals', 'rental'));
+        $products = Product::latest()->get();;
+        return view('rental.index', compact('rentals', 'rental', 'products'));
     }
 
     public function update(Request $request, Rental $rental)
@@ -54,13 +64,41 @@ class RentalController extends Controller
 
     public function returnRental(Rental $rental)
     {
-        $rental->update([
-            'actual_return_date' => now()->toDateString(),
-            'status' => 'dikembalikan',
-        ]);
+        if ($rental->status == 'dikembalikan') {
+            return redirect()->back()->with('error', 'Rental sudah dikembalikan');
+        }
+
+        DB::transaction(function () use ($rental) {
+            // Ambil semua detail produk dalam rental
+            $rental->load('rentalDetails');
+
+            foreach ($rental->rentalDetails as $details) {
+                // Kembalikan stok sesuai jumlah yang disewa
+                Product::where('id', $details->product_id)
+                    ->increment('stock', $details->quantity);
+            }
+
+            $rental->update([
+                'actual_return_date' => now()->toDateString(),
+                'status' => 'dikembalikan',
+            ]);
+        });
 
         return redirect()->back()->with('success', 'Berhasil mengembalikan rental');
     }
+
+    public function report(Request $request)
+    {
+        $query = Rental::query();
+        if ($request->status) {
+            $query->where('status', $request->status);
+        }
+
+        $rentals = $query->latest()->get();
+
+        return view('rental.report', compact('rentals'));
+    }
+
 
     public function destroy(Rental $rental)
     {
